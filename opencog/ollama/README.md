@@ -22,6 +22,11 @@ opencode --version
 Common issues
 =============
 
+What's the best model?
+----------------------
+* Nov 2026: Inkling 2 Mini from Thinking Machines is a 26.4B Looped MoE
+  (5.4B active) Beats ... everything it's size. But slow and crashy(?)
+
 Truncated output
 ----------------
 The `bonsai-2:27b` model does a lot of thinking; this burns through the
