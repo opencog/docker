@@ -6,6 +6,7 @@ Hints and Notes
 Run
 ---
 ```
+nvtop
 docker start -i aol
 ./run-tmux.sh
 ollama serve &
@@ -27,16 +28,46 @@ What's the best model?
 * Nov 2026: Inkling 2 Mini from Thinking Machines is a 26.4B Looped MoE
   (5.4B active) Beats ... everything it's size. But slow and crashy(?)
 
+Monitoring
+----------
+The following command line tools:
+* `nvtop` to see GPU stats
+* `ollama ps`
+* `curl http://localhost:11434/api/ps`
+
 Truncated output
 ----------------
 The `bonsai-2:27b` model does a lot of thinking; this burns through the
 output token cap in ollama (which defaults to 128). Bump this up.
 Also increase the context window while we are at it. This model supports
 a 262K context window; ollama defaults to something tiny.
+
+Before starting ollama:
 ```
-/set parameter num_predict 2048
-/set parameter num_ctx 16384
+export OLLAMA_CONTEXT_LENGTH=262144
 ```
+From the model:
+```
+/set parameter num_predict 4096
+/set parameter num_ctx 65536
+```
+
+Hard-coded custom models. Place following Docker code in a file:
+```
+FROM bonsai-2:27b
+PARAMETER num_predict -1
+PARAMETER num_ctx 65536
+```
+Then install it into ollama:
+```
+ollama create my-custom-model -f Modelfile
+```
+and run it:
+```
+ollama run my-custom-model:latest
+```
+
+
 
 
 Docker wont start
