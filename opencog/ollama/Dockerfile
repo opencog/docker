@@ -51,9 +51,9 @@ COPY /scripts/ /home/opencog
 # Embeddings:
 #   The `nomic-embed-text` is small (300 MB), good for embeddings.
 #
-# Coding:
+# Coding on a 16GB VRAM GPU:
 #   gpt-oss:20b -- has a 128K ctxt window
-#   qwen3-coder:30b -- Won't fit into 16GB RAM
+#   qwen3-coder:30b -- Won't fit into 16GB VRAM
 #
 #   deepseek-coder:33b -- not usable with only 16GB VRAM
 #   deepseek-coder-v2:lite --  11GB VRAM, Mixture of experts
@@ -63,6 +63,31 @@ COPY /scripts/ /home/opencog
 #        BUT neither works well with OpenCode. Try an agent-capable model...
 #   codellama:7b
 #
+# Coding on a 512GB RAM CPU:
+#   Qwen3-Coder-Next (80B MoE, ~3B active)
+#      qwen3-coder-next
+#      qwen3-coder-next:q4_K_M (52 GB, default 4-bit)
+#      qwen3-coder-next:q8_0 (85 GB, 8-bit)
+#   Qwen3.5-122B-A10B
+#      qwen3.5:122b (81 GB, default 4-bit)
+#      qwen3.5:122b-q8_0 (8-bit)
+#   Qwen3.8-27B
+#      qwen3.8:27b or qwen3.8:27b-q4_K_M (18 GB, 4-bit)
+#      qwen3.8:27b-q8_0 (30 GB, 8-bit)
+#      qwen3.8:27b-bf16 (56 GB, full unquantized 16-bit)
+#   Qwen3.8-Flash-Next (125B MoE, 6B active)
+#      qwen3.8-flash-next:125b-a6b-q4_K_M (120 GB)
+#      qwen3.8-flash-next:125b-a6b-q8_0 (189 GB)
+#
+#   DeepSeek V4 Flash -- 284B MoE (~13B active)
+#      hosted, pull GGUF from huggingface
+#      hf.co/bartowski/DeepSeek-V4-Flash-GGUF:MXFP4 (~155 GB)
+#      hf.co/unsloth/DeepSeek-V4-Flash-GGUF:UD-Q4_K_XL (~155 GB)
+#      hf.co/unsloth/DeepSeek-V4-Flash-GGUF:UD-Q8_K_XL (~162 GB)
+#   Motif (314B MoE): A sparse MoE mode (~13B active)
+#      hosted, pull GGUF from huggingface
+#   MiniMax M3.1 Flash 428B MoE  (~23B active)
+#      hosted, pull GGUF from huggingface
 #
 RUN ollama serve & \
     PID=$! && \
