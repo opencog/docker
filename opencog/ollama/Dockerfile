@@ -13,13 +13,19 @@
 ARG OS_VERSION=latest
 ARG BASE_IMAGE=opencog/atomspace:${OS_VERSION}
 
+# Instead of trying to install ollama, grab a copy of the latest
+# docker build of the ollama image, and copy the binaries and
+# libs from that.
 FROM ollama/ollama:latest AS ollama
 
 FROM ${BASE_IMAGE}
 
-# Copy ollama binary and libs
+# Copy ollama binary and libs from official ollama docker image.
 COPY --from=ollama /bin/ollama /usr/bin/ollama
 COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
+
+# nvtop is a handy GPU top utility.
+RUN apt-get -y --ignore-missing install nvtop
 
 # Do everything else as the opencog user.
 USER opencog

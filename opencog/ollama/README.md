@@ -31,7 +31,7 @@ What's the best model?
 Monitoring
 ----------
 The following command line tools:
-* `nvtop` to see GPU stats
+* `nvidia-smi` and `nvtop` to see GPU stats
 * `ollama ps`
 * `curl http://localhost:11434/api/ps`
 
@@ -68,10 +68,27 @@ ollama run my-custom-model:latest
 ```
 
 
+Ollama stopped working
+----------------------
+Probably because `systemctl daemon-reload` blew away the GPU cgroupfs.
+Short-term fix:
+```
+docker stop <container>
+docker start <container>
+docker attach <container>
+```
+
+Permanent solution: disable default systemd management of cgroupfs,
+and force docker to handle it directly. Add following to
+`/etc/docker/daemon.json`:
+```
+{ "exec-opts": ["native.cgroupdriver=cgroupfs"] }
+```
 
 
-Docker wont start
------------------
+
+Docker won't start
+------------------
 To fix the error message below:
 
 ```
