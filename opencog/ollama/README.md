@@ -17,7 +17,7 @@ curl http://localhost:11434/api/tags
 
 For coding:
 ```
-curl -fsSL https://opencode.ai/v2/install.sh | bash
+curl -fsSL https://opencode.ai/v2/install | bash
 vi ~/.config/opencode/opencode.jsonc
 opencode --version
 ```

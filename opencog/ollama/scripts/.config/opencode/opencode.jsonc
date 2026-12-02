@@ -2,7 +2,8 @@
   "$schema": "https://opencode.ai/config.json",
   // Lets try qwen by default...
   // "model": "ollama/qwen2.5-coder:14b",
-  "model": "ollama/gpt-oss:20b",
+  // "model": "ollama/gpt-oss:20b",
+  "model": "ollama/bonsai-2:27b",
   // "model": "ollama/qwen3-coder-next:q4_K_M",
 
   // Tell opencode that tools are supported.
@@ -11,6 +12,12 @@
       "models": {
         "qwen3-coder-next:q4_K_M": {
           "name": "Qwen3 Next 52B",
+          "options": {
+            "num_ctx": 65536
+          }
+        },
+        "bonsai-2:27b": {
+          "name": "Bonsai MoE 27B",
           "options": {
             "num_ctx": 65536
           }
