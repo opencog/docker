@@ -31,7 +31,7 @@ RUN apt-get -y --ignore-missing install nvtop
 USER opencog
 WORKDIR /home/opencog
 
-COPY /scripts/ /home/opencog
+COPY --chown=opencog:opencog /scripts/ /home/opencog
 
 # Adjust per your personal setup.
 # View GPU ram with `nvidia-smi` or with `nvtop`
@@ -43,6 +43,7 @@ COPY /scripts/ /home/opencog
 #   The `gemma4:31b` (54.39) is a 19GB download, 256K ctxt
 #   The `bonsai-2:27b` (53.95) is a 8.3GB download, 256K ctxt
 #        Self-identifies as Qwen (Tongyi Qianwen) qwen3.5 based
+#        Trainng date cutoff sometime 2026
 #   The `qwen3.6:27b` (48.13) is an 18GB download, 256K ctxt
 #   The `granite4.2:8b` (36.78) is a 5.3GB download, 128K ctxt
 #   The `gemma4:12b` (35.48) is a 7.7GB download, 256K ctxt
@@ -68,6 +69,7 @@ COPY /scripts/ /home/opencog
 #      qwen3-coder-next
 #      qwen3-coder-next:q4_K_M (52 GB, default 4-bit)
 #      qwen3-coder-next:q8_0 (85 GB, 8-bit)
+#      Training cutoff **October 2024**
 #   Qwen3.5-122B-A10B
 #      qwen3.5:122b (81 GB, default 4-bit)
 #      qwen3.5:122b-q8_0 (8-bit)

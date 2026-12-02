@@ -3,11 +3,18 @@
   // Lets try qwen by default...
   // "model": "ollama/qwen2.5-coder:14b",
   "model": "ollama/gpt-oss:20b",
+  // "model": "ollama/qwen3-coder-next:q4_K_M",
 
   // Tell opencode that tools are supported.
   "providers": {
     "ollama": {
       "models": {
+        "qwen3-coder-next:q4_K_M": {
+          "name": "Qwen3 Next 52B",
+          "options": {
+            "num_ctx": 65536
+          }
+        },
         "gpt-oss:20b": {
           "name": "GPT OSS 20B",
           "options": {

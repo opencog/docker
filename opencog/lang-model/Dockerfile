@@ -33,11 +33,10 @@ RUN curl https://linas.org/datasets/r13-all-in-one.tar.bz2 -o r13-all-in-one.tar
 RUN tar -jxf r13-all-in-one.tar.bz2
 RUN rm r13-all-in-one.tar.bz2
 
-COPY /scripts/ /home/opencog
+COPY --chown=opencog:opencog /scripts/ /home/opencog
 
 # Setup the workspace for developers
 WORKDIR /home/opencog
-RUN sudo chown -R opencog:opencog experiments
 
 CMD /bin/bash
 

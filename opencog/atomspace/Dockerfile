@@ -65,9 +65,7 @@ USER opencog
 WORKDIR /home/opencog
 
 # Setup the workspace for developers
-COPY /scripts/ /home/opencog
-RUN sudo chown -R opencog:opencog .
-RUN sudo chown -R opencog:opencog .[a-z]*
+COPY --chown=opencog:opencog /scripts/ /home/opencog
 
 # XXX FIXME - despite efforts, the timestamp on
 #    /usr/local/lib/guile/3.0/site-ccache/opencog.go

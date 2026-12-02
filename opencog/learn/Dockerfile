@@ -21,9 +21,8 @@ WORKDIR /home/opencog
 RUN guile -c "(use-modules (opencog matrix) (opencog lg) (opencog learn))"
 
 # Place a basic recommended configuration where the user can find it.
-COPY /scripts/ /home/opencog
-RUN sudo chown -R opencog:opencog setup-for-experiments.sh && \
-	chmod ugo+x setup-for-experiments.sh
+COPY --chown=opencog:opencog /scripts/ /home/opencog
+RUN chmod ugo+x setup-for-experiments.sh
 
 # Run tini as PID1 and bash as PID2. tini will manage signals, etc.
 ENTRYPOINT ["/usr/bin/tini", "--"]
