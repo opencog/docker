@@ -27,6 +27,10 @@ COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
 # nvtop is a handy GPU top utility.
 RUN apt-get -y --ignore-missing install nvtop
 
+# Opencode stores sessions in sqlite3. Having the CLI is handy for
+# introspection.
+RUN apt-get -y --ignore-missing install sqlite3
+
 # Do everything else as the opencog user.
 USER opencog
 WORKDIR /home/opencog
