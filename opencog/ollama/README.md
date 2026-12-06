@@ -9,8 +9,9 @@ Run
 nvtop
 docker start -i aol
 ./run-tmux.sh
-OLLAMA_KEEPALIVE=-1 ollama serve &
+OLLAMA_KEEP_ALIVE=-1 ollama serve &
 ollama list
+ollama show bonsai-2:27b
 ollama run bonsai-2:27b
 curl http://localhost:11434/api/tags
 ```
@@ -23,7 +24,7 @@ opencode --version
 ```
 Opencode sessions are in ` ~/.local/share/opencode/opencode.db` (sqlite3)
 
-**[OpenHands](https://github.com/OpenHands/OpenHands)** 
+**[OpenHands](https://github.com/OpenHands/OpenHands)**
 
 Common issues
 =============
@@ -32,6 +33,9 @@ What's the best model?
 ----------------------
 * Nov 2026: Inkling 2 Mini from Thinking Machines is a 26.4B Looped MoE
   (5.4B active) Beats ... everything it's size. But slow and crashy(?)
+* Dec 2026: Qwen4-35B-A3B Q4_K_M
+  Suggest use Strata Put trunk in VRAM, run per-layer encoding (PLE) in
+  system RAM. Use the "Balanced" pack.
 
 Monitoring
 ----------
@@ -89,7 +93,6 @@ and force docker to handle it directly. Add following to
 ```
 { "exec-opts": ["native.cgroupdriver=cgroupfs"] }
 ```
-
 
 
 Docker won't start

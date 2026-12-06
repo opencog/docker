@@ -43,7 +43,7 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 #   The `gemma4:31b` (54.39) is a 19GB download, 256K ctxt
 #   The `bonsai-2:27b` (53.95) is a 8.3GB download, 256K ctxt
 #        Self-identifies as Qwen (Tongyi Qianwen) qwen3.5 based
-#        Trainng date cutoff sometime 2026
+#        Training date cutoff sometime 2026
 #   The `qwen3.6:27b` (48.13) is an 18GB download, 256K ctxt
 #   The `granite4.2:8b` (36.78) is a 5.3GB download, 128K ctxt
 #   The `gemma4:12b` (35.48) is a 7.7GB download, 256K ctxt
@@ -101,6 +101,9 @@ RUN ollama serve & \
 
 # Set the context window to fit in a typical 16GB GPU.
 ENV OLLAMA_CONTEXT_LENGTH=65536
+
+# Don't unload the model (default unload after 5 minutes)
+ENV OLLAMA_KEEP_ALIVE=-1
 
 # Expose the ollama port at 11434 and two cogserver ports.
 EXPOSE 11434

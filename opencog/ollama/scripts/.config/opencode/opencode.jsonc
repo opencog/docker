@@ -9,6 +9,7 @@
   // Tell opencode that tools are supported.
   "providers": {
     "ollama": {
+      "name": "Loco Llama",
       "models": {
         "qwen3-coder-next:q4_K_M": {
           "name": "Qwen3 Next 52B",
@@ -19,7 +20,7 @@
         "bonsai-2:27b": {
           "name": "Bonsai MoE 27B",
           "options": {
-            "num_ctx": 65536
+            "num_ctx": 262144
           }
         },
         "gpt-oss:20b": {
