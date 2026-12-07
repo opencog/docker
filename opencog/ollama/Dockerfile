@@ -95,16 +95,14 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 #   MiniMax M3.1 Flash 428B MoE  (~23B active)
 #      hosted, pull GGUF from huggingface
 #
-RUN ollama serve & \
-    PID=$! && \
-    until ollama list > /dev/null 2>&1; do sleep 1; done && \
-    ollama pull nomic-embed-text ; \
-    ollama pull bonsai-2:27b ; \
-    ollama pull qwen2.5-coder:14b ; \
-    kill $PID 2>/dev/null; true
-
-# Set the context window to fit in a typical 16GB GPU.
-ENV OLLAMA_CONTEXT_LENGTH=65536
+# Disable for now.
+#RUN ollama serve & \
+#    PID=$! && \
+#    until ollama list > /dev/null 2>&1; do sleep 1; done && \
+#    ollama pull nomic-embed-text ; \
+#    ollama pull bonsai-2:27b ; \
+#    ollama pull qwen2.5-coder:14b ; \
+#    kill $PID 2>/dev/null; true
 
 # Don't unload the model (default unload after 5 minutes)
 ENV OLLAMA_KEEP_ALIVE=-1
