@@ -20,9 +20,9 @@ FROM ollama/ollama:latest AS ollama
 
 FROM ${BASE_IMAGE}
 
-# Copy ollama binary and libs from official ollama docker image.
-COPY --from=ollama /bin/ollama /usr/bin/ollama
-COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
+ENV LAST_APT_UPDATE=2026-12-06
+RUN apt-get -y update
+RUN apt-get -y upgrade
 
 # nvtop is a handy GPU top utility.
 RUN apt-get -y --ignore-missing install nvtop
@@ -30,6 +30,11 @@ RUN apt-get -y --ignore-missing install nvtop
 # Opencode stores sessions in sqlite3. Having the CLI is handy for
 # introspection.
 RUN apt-get -y --ignore-missing install sqlite3
+
+# Copy ollama binary and libs from official ollama docker image.
+ENV LAST_OLLAMA_UPDATE=2026-12-06
+COPY --from=ollama /bin/ollama /usr/bin/ollama
+COPY --from=ollama /usr/lib/ollama /usr/lib/ollama
 
 # Do everything else as the opencog user.
 USER opencog
