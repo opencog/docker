@@ -4,11 +4,21 @@
 # Usage:
 # 1. docker build -t opencog/ollama .
 # 2. docker create --name aol --hostname aol --gpus all \
+#        --ulimit memlock=-1:-1 \
 #        -p 18082:18082 -p 18083:18083 \
 #        -p 11434:11434 -e OLLAMA_HOST=0.0.0.0 \
+#        -p 49374:49374 \
 #        -v /home/linas/foobar:/home/opencog/foobar \
 #        -it opencog/ollama
 # 3. docker start -i aol
+#
+# The --ulimit memlock=-1:-1 allows the PLE tables to be memlocked into
+# RAM. This avoids having them get reclaimed under memory pressure.
+#
+# What are the interesting ports?
+# 8080 is where the strata server does its stuff.
+# 11434 is where ollama sits
+# 49374 the opencode default port
 #
 ARG OS_VERSION=latest
 ARG BASE_IMAGE=opencog/atomspace:${OS_VERSION}
