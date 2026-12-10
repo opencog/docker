@@ -21,11 +21,6 @@
 ARG OS_VERSION=latest
 ARG BASE_IMAGE=opencog/atomspace:${OS_VERSION}
 
-# Instead of trying to install ollama, grab a copy of the latest
-# docker build of the ollama image, and copy the binaries and
-# libs from that.
-FROM ollama/ollama:latest AS ollama
-
 FROM ${BASE_IMAGE}
 
 ENV LAST_APT_UPDATE=2026-12-06
@@ -39,8 +34,16 @@ RUN apt-get -y --ignore-missing install nvtop
 # introspection.
 RUN apt-get -y --ignore-missing install sqlite3
 
-# Copy ollama binary and libs from official ollama docker image.
-ENV LAST_OLLAMA_UPDATE=2026-12-06
+# Copy strata over
+RUN curl -L -o /tmp/st.tar.gz https://github.com/Niko1221/Strata/releases/download/v0.1.77/strata-terminal-0.1.77-linux-x86_64.tar.gz
+RUN tar xzf /tmp/st.tar.gz -C /opt && rm /tmp/t.tar.gz
+ENV PATH="/opt/strata-terminal-0.1.77/bin:${PATH}"
+RUN strata update
+RUN strata --version
+
+# --- opencode v2.5.1 (single binary + wrapper) ---
+COPY context/opencode/ /home/opencog/.opencode/bin/
+ENV PATH="/home/opencog/.opencode/bin:${PATH}"
 
 # Do everything else as the opencog user.
 USER opencog
@@ -56,6 +59,9 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 EXPOSE 49374
 EXPOSE 18082
 EXPOSE 18083
+
+# Sanity checks
+RUN strata --version && opencode --version
 
 # Run tini as PID1 and bash as PID2. tini will manage signals, etc.
 ENTRYPOINT ["/usr/bin/tini", "--"]
