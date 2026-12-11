@@ -9,10 +9,12 @@ Run
 nvtop
 docker start -i astra
 ./run-tmux.sh
+strata launch --model GSQ-RCO-IQ3_S --family qwen4-35b-a3b --context 512k --tune skip --access local --port 8080 --drafting dflash2
 ```
 
 For coding:
 ```
+export OPENCODE_DISABLE_PRUNE=1 # disable session pruning
 opencode --version
 ```
 Opencode sessions are in ` ~/.local/share/opencode/opencode.db` (sqlite3)
