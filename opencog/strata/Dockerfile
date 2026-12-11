@@ -34,20 +34,25 @@ RUN apt-get -y --ignore-missing install nvtop
 # introspection.
 RUN apt-get -y --ignore-missing install sqlite3
 
-# Copy strata over
-RUN curl -L -o /tmp/st.tar.gz https://github.com/Niko1221/Strata/releases/download/v0.1.77/strata-terminal-0.1.77-linux-x86_64.tar.gz
-RUN tar xzf /tmp/st.tar.gz -C /opt && rm /tmp/t.tar.gz
-ENV PATH="/opt/strata-terminal-0.1.77/bin:${PATH}"
+# Install strata. A bit hackalicious, but so what.
+ARG V=0.1.78
+RUN curl -L -o /tmp/st.tar.gz https://github.com/Niko1221/Strata/releases/download/v0.2.29/strata-control-${V}-linux-x86_64.tar.gz
+RUN mkdir /opt/strata-control-${V}
+RUN tar xzf /tmp/st.tar.gz -C /opt/strata-control-${V} && rm /tmp/st.tar.gz
+ENV PATH="/opt/strata-control-${V}/bin:${PATH}"
 RUN strata update
 RUN strata --version
-
-# --- opencode v2.5.1 (single binary + wrapper) ---
-COPY context/opencode/ /home/opencog/.opencode/bin/
-ENV PATH="/home/opencog/.opencode/bin:${PATH}"
 
 # Do everything else as the opencog user.
 USER opencog
 WORKDIR /home/opencog
+
+# --- opencode v2.5.1 (single binary + wrapper) ---
+RUN curl -fsSL https://opencode.ai/v2/install | bash
+ENV PATH="/home/opencog/.opencode/bin:${PATH}"
+
+# Sanity checks
+RUN opencode --version
 
 COPY --chown=opencog:opencog /scripts/ /home/opencog
 
@@ -59,9 +64,6 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 EXPOSE 49374
 EXPOSE 18082
 EXPOSE 18083
-
-# Sanity checks
-RUN strata --version && opencode --version
 
 # Run tini as PID1 and bash as PID2. tini will manage signals, etc.
 ENTRYPOINT ["/usr/bin/tini", "--"]
