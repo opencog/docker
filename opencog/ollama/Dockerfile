@@ -15,6 +15,8 @@
 # 11434 is where ollama sits
 # 49374 the opencode default port
 #
+# Caution: no authentication on the port 11434 so anyone can touch it.
+#
 ARG OS_VERSION=latest
 ARG BASE_IMAGE=opencog/atomspace:${OS_VERSION}
 
@@ -116,6 +118,7 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 
 # Don't unload the model (default unload after 5 minutes)
 ENV OLLAMA_KEEP_ALIVE=-1
+ENV OLLAMA_NUM_PARALLEL=4
 
 # Expose the ollama port at 11434 and two cogserver ports.
 EXPOSE 11434
