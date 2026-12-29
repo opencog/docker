@@ -69,8 +69,8 @@ RUN /tmp/octool -v -l default
 
 # TODO: Remove this user and replace with usage of `-u` flag during runtime.
 # Create and switch user. The user is privileged with no password required
-RUN adduser --disabled-password --gecos "OpenCog Developer" opencog
-RUN adduser opencog sudo
+RUN useradd --create-home --comment "OpenCog Developer" opencog
+RUN usermod -a -G sudo opencog
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 
 # video provides access to any GPU's on this device.
