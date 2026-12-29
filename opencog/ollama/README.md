@@ -61,20 +61,30 @@ From the model:
 /set parameter num_ctx 65536
 ```
 
-Hard-coded custom models. Place following Docker code in a file:
+Custom models
+-------------
+Tuned Modelfiles for custom models ship in ~/models/. A Modelfile is
+like a Dockerfile for a model. For example, ~/models/big-qwen4-model:
 ```
-FROM bonsai-2:27b
+FROM jsy7787/qwen4-35b-a3b-UD-Q4_K_M
 PARAMETER num_predict -1
-PARAMETER num_ctx 65536
+PARAMETER num_ctx 1048576
 ```
-Then install it into ollama:
+Install it into ollama:
 ```
-ollama create my-custom-model -f Modelfile
+ollama create big-qwen4-model -f ~/models/big-qwen4-model
 ```
 and run it:
 ```
-ollama run my-custom-model:latest
+ollama run big-qwen4-model
 ```
+Cautions:
+* `ollama create` pulls the FROM base model automatically on the first
+  run; this can be a large download, once per model store.
+* The created model lives in ~/.ollama; symlink that into a persistent
+  volume and it will survive container recreation.
+* big-qwen4-model uses a one-million-token context window; it is tuned
+  for the big-RAM machines, not for small-VRAM boxes.
 
 
 Ollama stopped working

@@ -1,0 +1,3 @@
+FROM jsy7787/qwen4-35b-a3b-UD-Q4_K_M
+PARAMETER num_predict -1
+PARAMETER num_ctx 1048576

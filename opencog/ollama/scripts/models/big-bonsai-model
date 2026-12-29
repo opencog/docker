@@ -1,0 +1,3 @@
+FROM bonsai-2:27b
+PARAMETER num_predict -1
+PARAMETER num_ctx 262144
