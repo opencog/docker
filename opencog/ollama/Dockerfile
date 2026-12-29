@@ -122,6 +122,11 @@ ENV OLLAMA_KEEP_ALIVE=-1
 # Big machines can manage a number of parallel sessions.
 ENV OLLAMA_NUM_PARALLEL=12
 
+# Wait longer for llama-server to start loading big models. The default
+# five-minute timeout is too short when the model store sits on a slow
+# network filesystem and the blob has to be read into RAM.
+ENV OLLAMA_LOAD_TIMEOUT=30m
+
 # Expose the ollama port.
 EXPOSE 11434
 
