@@ -122,7 +122,9 @@ COPY --chown=opencog:opencog /scripts/ /home/opencog
 
 # Don't unload the model (default unload after 5 minutes)
 ENV OLLAMA_KEEP_ALIVE=-1
-ENV OLLAMA_NUM_PARALLEL=4
+
+# Big machines can manage a number of parallel sessions.
+ENV OLLAMA_NUM_PARALLEL=12
 
 # Expose the ollama port.
 EXPOSE 11434
