@@ -18,8 +18,6 @@ ollama run bonsai-2:27b
 curl http://localhost:11434/api/tags
 ```
 
-**[OpenHands](https://github.com/OpenHands/OpenHands)**
-
 Common issues
 =============
 
