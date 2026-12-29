@@ -64,11 +64,11 @@ PARAMETER num_ctx 1048576
 ```
 Install it into ollama:
 ```
-ollama create big-qwen4-model -f ~/models/big-qwen4-model
+ollama create qwen4-1m -f ~/models/qwen4-1m.model
 ```
 and run it:
 ```
-ollama run big-qwen4-model
+ollama run qwen4-1m
 ```
 Cautions:
 * `ollama create` pulls the FROM base model automatically on the first
