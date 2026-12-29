@@ -28,8 +28,8 @@ RUN apt-get -y update
 RUN apt-get -y upgrade
 
 # tini for PID1 signal handling; sudo for the opencog user; tmux and
-# byobu for run-tmux.sh.
-RUN apt-get -y install sudo tini tmux byobu
+# byobu for run-tmux.sh; vim for convenience.
+RUN apt-get -y install sudo tini tmux byobu vim
 
 # nvtop is a handy GPU top utility.
 RUN apt-get -y --ignore-missing install nvtop
