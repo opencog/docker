@@ -3,6 +3,8 @@
 Hints and Notes
 ===============
 
+This container is for running models only.
+
 Run
 ---
 ```
@@ -15,14 +17,6 @@ ollama show bonsai-2:27b
 ollama run bonsai-2:27b
 curl http://localhost:11434/api/tags
 ```
-
-For coding:
-```
-curl -fsSL https://opencode.ai/v2/install | bash
-vi ~/.config/opencode/opencode.jsonc
-opencode --version
-```
-Opencode sessions are in ` ~/.local/share/opencode/opencode.db` (sqlite3)
 
 **[OpenHands](https://github.com/OpenHands/OpenHands)**
 
