@@ -24,7 +24,7 @@ byobu new-session -d -s 'ollama' -n 'serve' \
 
 # Management
 tmux new-window -n 'mgmt' \
-	'echo -e "\nManagement shell. Handy commands:\n\tollama list\n\tollama run foobar\n\tollama ps\n"; $SHELL'
+	'echo -e "\nManagement shell. Handy commands:\n\tollama list\n\tollama run foobar hi\n\tollama ps\n"; $SHELL'
 
 # Top
 tmux new-window -n 'stats' 'echo -e "\nStats. Run top here.\n"; $SHELL'
