@@ -99,8 +99,6 @@ usage() {
     debian:trixie     # Released August 2025
     latest (or unspecified/blank) defaults to ${BASE_OS}
 
-    Since gcc-11 or later is needed, debian:bullseye (Aug 2021) won't work.
-
   DOCKER_NAME: The Docker account to use (default 'opencog').
   GITHUB_NAME: The GitHub account to use (default 'opencog') \n" "$SELF_NAME"
 }
