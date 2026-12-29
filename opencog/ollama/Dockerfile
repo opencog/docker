@@ -30,10 +30,6 @@ RUN apt-get -y upgrade
 # nvtop is a handy GPU top utility.
 RUN apt-get -y --ignore-missing install nvtop
 
-# Opencode stores sessions in sqlite3. Having the CLI is handy for
-# introspection.
-RUN apt-get -y --ignore-missing install sqlite3
-
 # tini for PID1 signal handling; sudo for the opencog user; tmux and
 # byobu for run-tmux.sh.
 RUN apt-get -y install sudo tini tmux byobu
