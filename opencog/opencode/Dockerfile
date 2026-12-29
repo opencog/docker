@@ -1,9 +1,6 @@
 #
 # Container with AtomSpace plus Opencode
 #
-# This is the ollama container split in two: everything ollama-related
-# stays in the ollama container; this one carries only opencode.
-#
 # Usage:
 # 1. docker build -t opencog/opencode .
 # 2. docker create --name aoc --hostname aoc \
