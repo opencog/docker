@@ -9,8 +9,12 @@ Run
 nvtop
 docker start -i astra
 ./run-tmux.sh
-strata launch --model GSQ-RCO-IQ3_S --family qwen4-35b-a3b --context 512k --tune skip --access local --port 8080 --drafting dflash2
+strata launch --model GSQ-RCO-IQ3_S --family qwen4-35b-a3b --context 512k --tune skip --access lan --port 8080 --drafting dflash2
 ```
+
+`--access lan` binds the server to the network, so other containers
+(e.g. the opencode container) can reach it on the published port.
+`--access local` binds loopback only, reachable from this container alone.
 
 Common issues
 =============
