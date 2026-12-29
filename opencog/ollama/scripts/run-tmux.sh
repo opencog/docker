@@ -19,18 +19,14 @@ then
 fi
 
 # Use byobu so that the scroll bars actually work
-byobu new-session -d -s 'claude' -n 'cntl' \
-	'echo -e "\nControl shell; you might want to run top here.\n"; $SHELL'
+byobu new-session -d -s 'ollama' -n 'serv' \
+	'echo -e "\nControl shell; you might want to run ollama serve here.\n"; $SHELL'
 
 # Code
 tmux new-window -n 'code-a' 'echo -e "\nCoding shell.\n"; $SHELL'
 
 # Code
 tmux new-window -n 'code-b' 'echo -e "\nCoding shell.\n"; $SHELL'
-
-# Server
-tmux new-window -n 'srv' \
-	'echo -e "\nCogServer shell\n"; $SHELL'
 
 # Spare
 tmux new-window -n 'spare' 'echo -e "\nSpare-use shell.\n"; $SHELL'
