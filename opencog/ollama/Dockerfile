@@ -27,12 +27,12 @@ ENV LAST_APT_UPDATE=2026-12-29
 RUN apt-get -y update
 RUN apt-get -y upgrade
 
-# nvtop is a handy GPU top utility.
-RUN apt-get -y --ignore-missing install nvtop
-
 # tini for PID1 signal handling; sudo for the opencog user; tmux and
 # byobu for run-tmux.sh.
 RUN apt-get -y install sudo tini tmux byobu
+
+# nvtop is a handy GPU top utility.
+RUN apt-get -y --ignore-missing install nvtop
 
 # Create the opencog user, as in the other containers. The user is
 # privileged with no password required.
