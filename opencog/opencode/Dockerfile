@@ -35,6 +35,10 @@ WORKDIR /home/opencog
 RUN curl -fsSL https://opencode.ai/v2/install | bash
 ENV PATH="/home/opencog/.opencode/bin:${PATH}"
 
+# Session files are normally deleted once they get old enough.
+# Disabling prune will keep them from the dawn of time.
+ENV OPENCODE_DISABLE_PRUNE=1
+
 # Sanity check
 RUN opencode --version
 
