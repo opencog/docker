@@ -57,6 +57,10 @@ RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
 # video provides access to any GPU's on this device.
 RUN usermod -a -G video opencog
 
+# The `strata monitor` needs UTF-8 glyphs to display sparklines.
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
 # Do everything else as the opencog user.
 USER opencog
 WORKDIR /home/opencog
